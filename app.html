@@ -9,6 +9,7 @@
 var inst=m('(display-mode: standalone)')||m('(display-mode: fullscreen)')||m('(display-mode: minimal-ui)')||navigator.standalone===true;
 if(!inst&&location.hash!=='#preview')location.replace('./'+location.hash);})();
 </script>
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Makan Radar BETA</title>
 <meta name="description" content="Spin to pick what to eat from your own list of favourite dishes and places, filtered by craving, cuisine, area and budget.">
@@ -120,12 +121,32 @@ fieldset{border:0;padding:0;margin:14px 0 0}
 legend{font:400 16px "Dela Gothic One",sans-serif;padding:0}
 @media(prefers-reduced-motion:reduce){.spinning .sweep{animation:none}}
 @media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
-/* near me */
-.near-w{margin-top:4px}
-.near{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
-.near-s{font-size:14px;color:var(--mut);margin:8px 0 0}
-.credit{font-size:12px;color:var(--mut);margin:4px 0 0}
-.dist{color:var(--red);font-weight:800}
+/* help + what's new */
+.hbtn{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:999px;min-height:40px;padding:6px 14px;font-weight:800;font-size:15px}
+.hbtn{display:inline-flex;align-items:center;gap:7px}
+.hbtn .q{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font:400 14px/1 "Dela Gothic One",sans-serif}
+.hbtn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.help h2{font-size:28px;margin:4px 0 6px}
+.help>p{color:var(--mut);margin:0 0 12px}
+.help details{border-bottom:2px solid var(--line)}
+.help details:first-of-type{border-top:2px solid var(--line)}
+.help summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 2px;min-height:56px;font-weight:800;font-size:17px}
+.help summary::-webkit-details-marker{display:none}
+.help summary .ic{flex:0 0 40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px}
+.help summary .t{flex:1}
+.help summary::after{content:"+";font:400 24px "Dela Gothic One",sans-serif;color:var(--red);transition:transform .2s}
+.help details[open] summary::after{transform:rotate(45deg)}
+.help summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px;border-radius:10px}
+.help .g{padding:0 2px 16px 54px}
+.help .g p{margin:0 0 8px}
+.help .g ul{margin:0 0 8px;padding-left:18px}
+.help .g li{margin:3px 0}
+.help .chip{display:inline-block;min-height:0;padding:0 9px;font-size:13px;white-space:nowrap}
+.news{display:grid;gap:12px;margin:4px 0 0;padding:0;list-style:none}
+.news li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.news .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:22px}
+.news b{display:block;font-size:17px}
+.news span{color:var(--mut);font-size:15px}
 /* group vote */
 #vote{min-height:48px;border-radius:999px;padding:10px 22px}
 dialog.full{width:min(560px,96vw);max-height:92dvh}
@@ -162,7 +183,7 @@ dialog.full{width:min(560px,96vw);max-height:92dvh}
 </head>
 <body>
 <header class="top">
-  <div class="bar"><h1>Makan Radar<span style="display:inline-block;vertical-align:middle;font:800 12px 'Plus Jakarta Sans',sans-serif;background:#ffc533;color:#1a1311;border-radius:6px;padding:2px 7px;margin-left:8px">BETA</span></h1></div>
+  <div class="bar"><h1>Makan Radar<span style="display:inline-block;vertical-align:middle;font:800 12px 'Plus Jakarta Sans',sans-serif;background:#ffc533;color:#1a1311;border-radius:6px;padding:2px 7px;margin-left:8px">BETA</span></h1><button class="hbtn" id="help-btn" type="button"><span class="q" aria-hidden="true">?</span>Help</button></div>
   <nav class="tabs" role="tablist">
     <button role="tab" id="t-pick" aria-selected="true" data-v="pick">Pick</button>
     <button role="tab" id="t-list" aria-selected="false" data-v="list">My list</button>
@@ -173,7 +194,7 @@ dialog.full{width:min(560px,96vw);max-height:92dvh}
 
   <section id="v-pick">
     <div class="radar" id="radar"><div class="sweep"></div>
-      <div class="core"><small id="r-kick">Hungry?</small><h2 id="r-dish">What to makan?</h2><p id="r-place">Spin and I'll pick from your list</p></div>
+      <div class="core"><small id="r-kick">Hungry?</small><h2 id="r-dish">What to makan?</h2><p id="r-place">Spin lah, I pick for you</p></div>
     </div>
     <p class="meta" id="r-meta"></p>
     <div class="must" id="r-must" hidden><span class="must-k">Die die must try</span><b id="r-must-t"></b></div>
@@ -182,17 +203,17 @@ dialog.full{width:min(560px,96vw);max-height:92dvh}
       <p id="r-hours-w" hidden><span class="small">Opening hours</span><br><span id="r-hours"></span></p>
     </div>
     <p class="notes" id="r-notes"></p>
-    <div class="row"><button id="spin">Spin</button></div>
+    <div class="row"><button id="spin">Spin lah!</button></div>
     <div class="row"><button class="btn" id="vote">👫 Group vote</button></div>
     <div class="row" id="r-acts" hidden>
       <button class="btn p" id="eat">Makan here</button>
-      <button class="btn" id="again">Another one</button>
+      <button class="btn" id="again">Another one leh</button>
       <a class="btn" id="maps" href="https://www.google.com/maps" target="_blank" rel="noopener">Directions</a>
     </div>
     <p class="note" id="r-note"></p>
 
     <div class="panel">
-      <h3>What are you craving?</h3>
+      <h3>Craving what ah?</h3>
       <label for="f-q">Craving or keyword</label>
       <input type="search" id="f-q" placeholder="noodles, spicy, supper..." autocomplete="off">
       <label>Cuisine</label>
@@ -207,21 +228,12 @@ dialog.full{width:min(560px,96vw);max-height:92dvh}
           <option value="0">Don't skip</option><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></div>
         <div><label class="check" for="f-fav"><input type="checkbox" id="f-fav"> Favourites only</label></div>
       </div>
-      <div class="near-w">
-        <label class="check" for="f-near"><input type="checkbox" id="f-near"> 📍 Near me</label>
-        <div class="near" id="near-o" hidden>
-          <div><label for="f-rad">Distance from you</label><select id="f-rad"><option value="0.5">Within 500 m</option><option value="1">Within 1 km</option><option value="2">Within 2 km</option><option value="3">Within 3 km</option><option value="5">Within 5 km</option><option value="10">Within 10 km</option></select></div>
-          <button class="btn" id="near-re" type="button">Update location</button>
-        </div>
-        <p class="near-s" id="near-s" role="status"></p>
-        <p class="credit" id="near-c" hidden>Uses each spot's postal code. Postal code lookup by OneMap, Singapore Land Authority. Your location stays on your phone.</p>
-      </div>
       <p class="count" id="f-count"></p>
       <button class="btn" id="f-clear" style="margin-top:8px">Clear filters</button>
     </div>
 
     <div class="panel" id="recent-p" hidden>
-      <h3>Recently eaten</h3>
+      <h3>Recently makan already</h3>
       <ul class="recent" id="recent"></ul>
     </div>
   </section>
@@ -271,6 +283,124 @@ dialog.full{width:min(560px,96vw);max-height:92dvh}
     <div class="panel disc-p">
       <p class="small"><b>Disclaimer:</b> Makan Radar is a free hobby app provided "as is", with no warranty. You use it at your own risk, and VinnytheHow is not responsible for any loss, including damage to your device or lost data. Your list is saved only on this phone, so export a backup regularly. Food spot details may be wrong or out of date, so check with the outlet before you go.</p>
       <button class="btn" id="disc-open" style="margin-top:6px">Read the full disclaimer</button>
+    </div>
+  </section>
+
+  <section id="v-help" class="help" hidden>
+    <h2>Help &amp; guide</h2>
+    <p>How to use Makan Radar. Tap a topic to open it. Easy one!</p>
+
+    <details>
+      <summary><span class="ic" aria-hidden="true">🎯</span><span class="t">Spin the radar</span></summary>
+      <div class="g">
+        <p>On the <span class="chip">Pick</span> tab, tap the big yellow <span class="chip">Spin lah!</span> button. The radar scans your list and lands on one dish and place.</p>
+        <ul>
+          <li><b>Makan here</b> marks it as eaten today, so it won't come up again so soon.</li>
+          <li><b>Another one leh</b> spins again and skips the one you just saw.</li>
+          <li><b>Directions</b> opens Google Maps with the way there.</li>
+        </ul>
+        <p>Favourites, and places you haven't eaten at for a while, get a slightly better chance of coming up.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic" aria-hidden="true">🌶️</span><span class="t">Filter by craving</span></summary>
+      <div class="g">
+        <p>Under <b>Craving what ah?</b> on the Pick tab, mix and match:</p>
+        <ul>
+          <li><b>Craving or keyword</b>: anything, like <i>noodles</i>, <i>spicy</i>, <i>supper</i> or <i>from-jason</i>.</li>
+          <li><b>Cuisine</b>: tap one or more chips.</li>
+          <li><b>Area</b>: only places in one area.</li>
+          <li><b>Budget per person</b>: $ under S$8, $$ S$8–20, $$$ S$20–50, $$$$ S$50–100, $$$$$ S$100+ Big Spender!! 💸</li>
+          <li><b>Skip places eaten in the last…</b>: avoids repeats from the past 1 to 30 days.</li>
+          <li><b>Favourites only</b>: only your starred spots.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic" aria-hidden="true">👫</span><span class="t">Group vote</span></summary>
+      <div class="g">
+        <p>Makan with kakis and nobody can decide? Tap <span class="chip">👫 Group vote</span> under the Spin button.</p>
+        <ul>
+          <li>Choose how many kakis (2 to 10) and how many spots to vote on. The shortlist uses your current filters. Don't like it? <b>Shuffle</b>.</li>
+          <li>Pass the phone around. Each kaki secretly ticks every spot they're OK with, or taps <b>Anything also can 🤷</b>.</li>
+          <li>The radar spins only on the spots <b>everyone</b> agrees on. If nobody fully agrees, it spins on the ones with the most votes.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic" aria-hidden="true">➕</span><span class="t">Add a food spot</span></summary>
+      <div class="g">
+        <p>Go to <span class="chip">My list</span> and tap <b>Add a spot</b>. Only <b>Dish</b> and <b>Place</b> are needed. The rest makes the radar smarter:</p>
+        <ul>
+          <li><b>Die die must try</b>: the one thing you must order there.</li>
+          <li><b>Address and postal code</b>: for Google Maps directions.</li>
+          <li><b>Opening hours</b>, <b>area</b>, <b>cuisine</b> and <b>price</b>.</li>
+          <li><b>Favourite</b> ⭐: better chance in the spin.</li>
+          <li><b>Tags and notes</b>: like <i>supper</i> or <i>queue long after 12</i>.</li>
+        </ul>
+        <p>Nothing to add yet? On an empty list, tap <b>Load 8 sample spots</b> to try it out.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic" aria-hidden="true">📋</span><span class="t">Manage your list</span></summary>
+      <div class="g">
+        <ul>
+          <li><b>Search</b> by dish, place, area, tag or postal code, and <b>sort</b> it any way you like.</li>
+          <li>Tap any spot to <b>edit</b> or <b>delete</b> it.</li>
+          <li>Delete by mistake? Tap <b>Undo</b> on the pop-up within 5 seconds. Steady!</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic" aria-hidden="true">🔗</span><span class="t">Share with your kakis</span></summary>
+      <div class="g">
+        <p>On the <span class="chip">Import</span> tab, tap <b>🔗 Share as link</b>. Add your name, choose what to share, then <b>Send link</b> or <b>Copy link</b>.</p>
+        <ul>
+          <li>Your kaki taps the link and Makan Radar asks if they want to add your spots. Spots they already have are skipped.</li>
+          <li>Your eating history is not included.</li>
+          <li>Got a link from someone? Tap it, or paste it into <b>Or paste here</b> on the Import tab and tap <b>Check and add</b>.</li>
+          <li>Imported spots get a tag like <b>from-jason</b>. Type it in the craving search to see only their picks.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic" aria-hidden="true">🔁</span><span class="t">Import, export and backups</span></summary>
+      <div class="g">
+        <ul>
+          <li><b>Import</b> a CSV or JSON file, paste rows, or paste a share link. Importing only <b>adds</b> spots and never changes yours. Made a mistake? <b>Undo this import</b>.</li>
+          <li><b>Export</b> with Copy CSV, Copy JSON or Download CSV.</li>
+          <li><b>Changing phones?</b> Export on the old phone, then Import on the new one.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic" aria-hidden="true">🔒</span><span class="t">Your data and privacy</span></summary>
+      <div class="g">
+        <p>Your list is saved <b>only on this phone</b>. No account, never uploaded. Uninstalling the app or clearing browser data deletes it, so export a backup once in a while ah.</p>
+        <p>Share links carry the spots inside the link, after the # sign, which is never sent to any website. The app only sends anonymous counts (like "app opened") to GoatCounter. No names, nothing about your list.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="ic" aria-hidden="true">💬</span><span class="t">Quick questions</span></summary>
+      <div class="g">
+        <p><b>How do I get updates?</b> Automatically. When there's a new version, close the app and open it again. A "What's new" pop-up tells you what changed.</p>
+        <p><b>Does it need internet?</b> Only for Google Maps directions and updates. Spinning, group votes and your list all work offline.</p>
+        <p><b>Is it really free?</b> Yes, no ads, no catch. If you like it, can belanja me a kopi ☕</p>
+      </div>
+    </details>
+
+    <div class="row" style="justify-content:flex-start;margin-top:18px">
+      <button class="btn p" id="help-news" type="button">🎉 What's new</button>
+      <button class="btn" id="help-disc" type="button">Disclaimer</button>
+      <button class="btn" id="help-back" type="button">Back to Pick</button>
     </div>
   </section>
 
@@ -336,6 +466,15 @@ dialog.full{width:min(560px,96vw);max-height:92dvh}
   </div>
 </dialog>
 
+<dialog id="ndlg" class="full" aria-labelledby="n-h">
+  <div class="vbox">
+    <h3 id="n-h">Wah, new version liao! 🎉</h3>
+    <p class="small" id="n-sub">Makan Radar just got an upgrade. Here's what's new:</p>
+    <ul class="news" id="n-list"></ul>
+    <div class="vacts"><button class="btn" id="n-help" type="button">Open Help</button><span class="sp"></span><button class="btn p" id="n-ok" type="button">Got it, shiok!</button></div>
+  </div>
+</dialog>
+
 <dialog id="disc-dlg" aria-labelledby="disc-h">
   <div class="disc-box">
     <h3 id="disc-h">Disclaimer</h3>
@@ -345,7 +484,7 @@ dialog.full{width:min(560px,96vw);max-height:92dvh}
 <p><b>Your data.</b> Your food list is saved only in your phone's browser storage. It is not backed up anywhere. Uninstalling the app, clearing your browser data, or a phone or browser update could delete your list permanently. You are responsible for keeping your own backups using the Export feature.</p>
 <p><b>Food spot information.</b> Everything in your list, such as addresses, opening hours, prices and dishes, is entered by you or imported from others. It may be wrong or out of date. Always check with the food outlet before you go. The 8 sample spots are examples only and may not be current. Makan Radar is not linked to, sponsored by or endorsed by any restaurant, hawker stall or food centre.</p>
 <p><b>Food and health.</b> Makan Radar only suggests where to eat. It does not give any information about allergens, ingredients, halal status, hygiene or food safety. Please check these with the food outlet yourself.</p>
-<p><b>Third-party services.</b> The app links to services run by other companies, including Google Maps for directions, OneMap (Singapore Land Authority) for postal code locations, Buy Me a Coffee for tips, and GoatCounter for anonymous usage counts. Distances shown are estimates in a straight line, not walking or driving distances. VinnytheHow does not control these services and is not responsible for them. Their own terms and privacy policies apply.</p>
+<p><b>Third-party services.</b> The app links to services run by other companies, including Google Maps for directions, Buy Me a Coffee for tips, and GoatCounter for anonymous usage counts. VinnytheHow does not control these services and is not responsible for them. Their own terms and privacy policies apply.</p>
 <p><b>Changes.</b> The app, and this disclaimer, may be updated, changed or taken offline at any time without notice.</p>
 <p>&copy; 2026 VinnytheHow. All rights reserved.</p>
     </div>
@@ -365,8 +504,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const PR=['','$','$$','$$$','$$$$','$$$$$'],PRT=['','under S$8','S$8–20','S$20–50','S$50–100','S$100+ Big Spender!!'];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const DAY=864e5;
+const KICKS=['Radar says','Confirm plus chop','Today eat this lah','Wah, shiok choice','Steady, go makan'];
 let spots=new Map(),current=null,skip=new Set(),editId=null,undoFn=null,toastT=0;
-let prefs=Object.assign({q:'',cui:[],area:'',price:0,fav:false,avoid:7,near:false,rad:2},LS.get('mrb.prefs',{}));
+let prefs=Object.assign({q:'',cui:[],area:'',price:0,fav:false,avoid:7},LS.get('mrb.prefs',{}));
 const str=v=>String(v??'').trim();
 const lc=v=>str(v).toLowerCase();
 const num=v=>{const n=Number(v);return isFinite(n)&&n>0?n:0};
@@ -398,7 +538,6 @@ function matches(s){
   if(prefs.area&&s.area!==prefs.area)return false;
   if(+prefs.price&&s.price&&s.price>+prefs.price)return false;
   if(prefs.fav&&!s.fav)return false;
-  if(prefs.near&&here){const d=distOf(s);if(d==null||d>+prefs.rad)return false}
   return true}
 function savePrefs(){LS.set('mrb.prefs',prefs);skip.clear();renderCount()}
 function renderFilters(){
@@ -418,20 +557,20 @@ function renderFilters(){
   renderCount()}
 function renderCount(){
   const n=[...spots.values()].filter(matches).length,t=spots.size;
-  $('f-count').textContent=t?`${n} of ${t} spots match.`:'';renderNear();
+  $('f-count').textContent=t?`${n} of ${t} spots match.`:'';
   $('t-list').textContent=t?`My list (${t})`:'My list'}
-function initFilterInputs(){$('f-near').checked=!!prefs.near;$('f-rad').value=String(prefs.rad);$('f-q').value=prefs.q;$('f-price').value=String(prefs.price);$('f-avoid').value=String(prefs.avoid);$('f-fav').checked=!!prefs.fav}
+function initFilterInputs(){$('f-q').value=prefs.q;$('f-price').value=String(prefs.price);$('f-avoid').value=String(prefs.avoid);$('f-fav').checked=!!prefs.fav}
 
 /* picking */
 function choose(){
   const cand=[...spots].filter(([,s])=>matches(s));
-  if(!spots.size)return{note:'Your list is empty. Add a few spots first.'};
-  if(!cand.length)return{note:'Nothing on your list matches these filters. Try loosening them.'};
+  if(!spots.size)return{note:'Your list is empty leh. Add a few spots first.'};
+  if(!cand.length)return{note:'Nothing matches these filters leh. Try loosening them a bit.'};
   const now=Date.now(),win=(+prefs.avoid)*DAY;let note='';
   let fresh=cand.filter(([,s])=>!(win&&s.lastPicked&&now-s.lastPicked<win));
-  if(!fresh.length){fresh=cand;note='You ate at all the matching spots recently, so repeats are back in.'}
+  if(!fresh.length){fresh=cand;note='You ate at all the matching spots recently, so repeats are back in. Eat again also can!'}
   let pool=fresh.filter(([id])=>!skip.has(id));
-  if(!pool.length){skip.clear();pool=fresh;if(!note&&fresh.length>1)note='That was the whole list, starting the round again.'}
+  if(!pool.length){skip.clear();pool=fresh;if(!note&&fresh.length>1)note='Wah, that was the whole list liao. Starting the round again.'}
   if(pool.length>1&&current)pool=pool.filter(([id])=>id!==current);
   const w=pool.map(([,s])=>(s.fav?2:1)*(1+Math.min(s.lastPicked?(now-s.lastPicked)/DAY:30,30)/10));
   let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;
@@ -440,11 +579,10 @@ function choose(){
 function showPick(id,kick){
   const s=spots.get(id);if(!s)return;
   current=id;
-  $('r-kick').textContent=kick||'Radar says';
+  $('r-kick').textContent=kick||KICKS[Math.floor(Math.random()*KICKS.length)];
   $('r-dish').textContent=s.dish;$('r-place').textContent=s.place;
   const bits=[s.area,s.cuisine,s.price?PR[s.price]+' '+PRT[s.price]:''].filter(Boolean);
-  const dk=distOf(s);
-  $('r-meta').innerHTML=(dk!=null?`<span class="dist">📍 ${esc(fmtKm(dk))} away</span><br>`:'')+bits.map(b=>`<b>${esc(b)}</b>`).join(' · ')+(s.tags.length?'<br>'+s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join(''):'')+(s.lastPicked?`<br>Last eaten ${esc(ago(s.lastPicked))}`:'');
+  $('r-meta').innerHTML=bits.map(b=>`<b>${esc(b)}</b>`).join(' · ')+(s.tags.length?'<br>'+s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join(''):'')+(s.lastPicked?`<br>Last eaten ${esc(ago(s.lastPicked))}`:'');
   $('r-notes').textContent=s.notes;
   $('r-must').hidden=!s.must;$('r-must-t').textContent=s.must;
   const ad=addrText(s);$('r-addr').hidden=!ad&&!s.hours;
@@ -452,14 +590,14 @@ function showPick(id,kick){
   $('r-hours').textContent=s.hours;$('r-hours-w').hidden=!s.hours;
   $('maps').href=dirUrl(s);
   $('r-acts').hidden=false}
-function resetPick(){current=null;$('r-kick').textContent='Hungry?';$('r-dish').textContent='What to makan?';$('r-place').textContent="Spin and I'll pick from your list";$('r-meta').textContent='';$('r-notes').textContent='';$('r-must').hidden=true;$('r-addr').hidden=true;$('r-acts').hidden=true}
+function resetPick(){current=null;$('r-kick').textContent='Hungry?';$('r-dish').textContent='What to makan?';$('r-place').textContent='Spin lah, I pick for you';$('r-meta').textContent='';$('r-notes').textContent='';$('r-must').hidden=true;$('r-addr').hidden=true;$('r-acts').hidden=true}
 function addrText(s){return [s.addr1,s.addr2,s.postal?'Singapore '+s.postal:''].filter(Boolean).join(', ')}
 function dirUrl(s){const dest=s.addr1||s.postal?[s.place,s.addr1,s.postal?'Singapore '+s.postal:'Singapore'].filter(Boolean).join(', '):[s.place,s.area,'Singapore'].filter(Boolean).join(', ');return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)}
 let spinning=false;
 function runSpin(id,names,kick){
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(still||names.length<2){showPick(id,kick);return}
-  spinning=true;$('radar').classList.add('spinning');$('r-acts').hidden=true;$('r-meta').textContent='';$('r-notes').textContent='';$('r-must').hidden=true;$('r-addr').hidden=true;$('r-kick').textContent='Scanning...';$('r-place').textContent='';
+  spinning=true;$('radar').classList.add('spinning');$('r-acts').hidden=true;$('r-meta').textContent='';$('r-notes').textContent='';$('r-must').hidden=true;$('r-addr').hidden=true;$('r-kick').textContent='Scanning... wait ah';$('r-place').textContent='';
   if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
   let k=0;const iv=setInterval(()=>{$('r-dish').textContent=names[k++%names.length]},90);
   setTimeout(()=>{clearInterval(iv);$('radar').classList.remove('spinning');spinning=false;showPick(id,kick);if(navigator.vibrate)try{navigator.vibrate([20,40,20])}catch(e){}},950)}
@@ -481,13 +619,13 @@ function renderList(){
   const by={dish:(x,y)=>x.dish.localeCompare(y.dish),place:(x,y)=>x.place.localeCompare(y.place),area:(x,y)=>(x.area||'~').localeCompare(y.area||'~')||x.dish.localeCompare(y.dish),recent:(x,y)=>(y.lastPicked||0)-(x.lastPicked||0),new:(x,y)=>y.created-x.created}[sort]||(()=>0);
   a.sort(([,x],[,y])=>by(x,y));
   const ul=$('items');
-  if(!spots.size){ul.innerHTML=`<li class="empty"><h3>Your list is empty</h3><p>Add the dishes and places you love, import a file, or start with a few Singapore hawker classics and swap in your own later.</p><div class="row"><button class="btn p" data-act="add">Add a spot</button><button class="btn" data-act="sample">Load 8 sample spots</button><button class="btn" data-act="import">Import a file</button></div></li>`;return}
-  if(!a.length){ul.innerHTML='<li class="empty"><p>No spots match that search.</p></li>';return}
+  if(!spots.size){ul.innerHTML=`<li class="empty"><h3>Your list is empty leh</h3><p>Add the dishes and places you love, import a file, or start with a few Singapore hawker classics and swap in your own later.</p><div class="row"><button class="btn p" data-act="add">Add a spot</button><button class="btn" data-act="sample">Load 8 sample spots</button><button class="btn" data-act="import">Import a file</button></div></li>`;return}
+  if(!a.length){ul.innerHTML='<li class="empty"><p>No spots match that search leh.</p></li>';return}
   ul.innerHTML=a.map(([id,s])=>`<li><button class="item" data-id="${esc(id)}"><b>${esc(s.dish)}</b>${s.fav?' <span class="star" aria-label="favourite">&#9733;</span>':''}<span class="s">${esc([s.place,s.area].filter(Boolean).join(' · '))}</span>${s.must?`<span class="mt">Must try: ${esc(s.must)}</span>`:''}<span class="s">${esc([s.cuisine,s.price?PR[s.price]:'',s.lastPicked?'eaten '+ago(s.lastPicked):''].filter(Boolean).join(' · '))}</span>${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</button></li>`).join('')}
 function renderAll(){renderFilters();renderList();renderRecent();if(current&&!spots.has(current))resetPick()}
 
 /* tabs */
-function show(v){for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',String(b.dataset.v===v));for(const x of ['pick','list','io'])$('v-'+x).hidden=x!==v;LS.set('mrb.tab',v);scrollTo(0,0)}
+function show(v){for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',String(b.dataset.v===v));for(const x of ['pick','list','io','help'])$('v-'+x).hidden=x!==v;if(v!=='help')LS.set('mrb.tab',v);scrollTo(0,0)}
 
 /* edit dialog */
 const F=['dish','place','area','cuisine','tags','notes','must','addr1','addr2','postal','hours'];
@@ -507,7 +645,7 @@ function saveEdit(){
   const s=norm(Object.assign({},old||{},o,{lastPicked:old?.lastPicked,picks:old?.picks,created:old?.created}));
   if(!s.dish||!s.place)return;
   const id=editId||newId();closeEdit();
-  put(id,s);toast(old?'Saved':'Added '+s.dish);if(prefs.near&&s.postal)lookupPostals()}
+  put(id,s);toast(old?'Saved liao':'Added '+s.dish+', shiok!')}
 
 function toast(t,undo){undoFn=undo||null;$('toast-t').textContent=t;$('toast-b').hidden=!undo;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;undoFn=null},5000)}
 
@@ -529,7 +667,7 @@ function addMany(list,label,from){
   const have=new Set([...spots.values()].map(keyOf));let dup=0,bad=0;const ids=[],now=Date.now(),ft=fromTag(from);
   for(const s of list){if(!s.dish||!s.place){bad++;continue}const k=keyOf(s);if(have.has(k)){dup++;continue}have.add(k);
     const id=newId()+ids.length;spots.set(id,Object.assign({},s,{lastPicked:0,picks:0,created:now},ft?{tags:[ft,...s.tags.filter(t=>t!==ft)].slice(0,12)}:{}));ids.push(id)}
-  saveLocal();renderAll();if(prefs.near&&ids.length)lookupPostals();
+  saveLocal();renderAll();
   const added=ids.length,parts=[`${added} ${added===1?'spot':'spots'} added${label?' '+label:''}${ft&&added?', tagged '+ft:''}.`];if(dup)parts.push(`${dup} already on your list.`);if(bad)parts.push(`${bad} skipped for missing a dish or place.`);
   return{msg:parts.join(' '),ids}}
 let lastImport=null;
@@ -554,14 +692,14 @@ const SAMPLE=[
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)show(b.dataset.v)});
 $('spin').addEventListener('click',spin);
 $('again').addEventListener('click',spin);
-$('eat').addEventListener('click',()=>{if(!current)return;const id=current,old=spots.get(id);put(id,Object.assign({},old,{lastPicked:Date.now(),picks:(old.picks||0)+1}));toast('Enjoy your '+old.dish+'!',()=>put(id,old))});
+$('eat').addEventListener('click',()=>{if(!current)return;const id=current,old=spots.get(id);put(id,Object.assign({},old,{lastPicked:Date.now(),picks:(old.picks||0)+1}));toast('Enjoy your '+old.dish+'! Makan time 😋',()=>put(id,old))});
 $('f-q').addEventListener('input',e=>{prefs.q=e.target.value;savePrefs()});
 $('f-area').addEventListener('change',e=>{prefs.area=e.target.value;savePrefs()});
 $('f-price').addEventListener('change',e=>{prefs.price=+e.target.value;savePrefs()});
 $('f-avoid').addEventListener('change',e=>{prefs.avoid=+e.target.value;savePrefs()});
 $('f-fav').addEventListener('change',e=>{prefs.fav=e.target.checked;savePrefs()});
 $('f-cui').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;prefs.cui=prefs.cui.includes(c)?prefs.cui.filter(x=>x!==c):prefs.cui.concat(c);b.setAttribute('aria-pressed',String(prefs.cui.includes(c)));savePrefs()});
-$('f-clear').addEventListener('click',()=>{prefs=Object.assign(prefs,{q:'',cui:[],area:'',price:0,fav:false,near:false});initFilterInputs();savePrefs();renderFilters()});
+$('f-clear').addEventListener('click',()=>{prefs=Object.assign(prefs,{q:'',cui:[],area:'',price:0,fav:false});initFilterInputs();savePrefs();renderFilters()});
 $('l-q').addEventListener('input',renderList);
 $('l-sort').addEventListener('change',()=>{LS.set('mrb.sort',$('l-sort').value);renderList()});
 $('add').addEventListener('click',()=>openEdit());
@@ -577,7 +715,7 @@ $('i-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)
 $('i-go').addEventListener('click',async()=>{let list,from=str($('i-from').value);const txt=$('i-text').value,code=linkCode(txt);
   try{if(code){const d=fromShare(await unpack(code));list=d.spots;if(!from&&d.name){from=d.name;$('i-from').value=from}}else list=parseInput(txt)}
   catch(e){$('i-msg').textContent=code?"That share link didn't work. Ask your kaki to send it again.":"I couldn't read that. Check it's a CSV with commas, valid JSON, or a Makan Radar share link.";return}
-  if(!list.length){$('i-msg').textContent='Nothing to add yet. Pick a file or paste some rows first.';return}
+  if(!list.length){$('i-msg').textContent='Nothing to add yet leh. Pick a file or paste some rows first.';return}
   const r=addMany(list,'',from);$('i-msg').textContent=r.msg;$('i-text').value='';$('i-file').value='';$('i-from').value='';
   if(code)gc('link-import','Imported from a share link (paste)');
   lastImport=r.ids.length?r.ids:null;$('i-undo').hidden=!lastImport;
@@ -598,53 +736,6 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 function openDiscDlg(e){if(e)e.preventDefault();try{$('disc-dlg').showModal()}catch(x){$('disc-dlg').setAttribute('open','')}$('disc-dlg').querySelector('.disc-txt').scrollTop=0}
 $('disc-open').addEventListener('click',openDiscDlg);$('disc-link').addEventListener('click',openDiscDlg);
 $('disc-close').addEventListener('click',()=>{try{$('disc-dlg').close()}catch(x){$('disc-dlg').removeAttribute('open')}});
-
-/* ---------- Near me ----------
-   Your position stays on the phone. Each spot's 6-digit postal code is looked up once with
-   OneMap (Singapore Land Authority) and the result is kept on the phone. */
-let here=null,geoBusy=false,nearMsg='';
-const GEO=LS.get('mrb.geo',{});
-const rad=x=>x*Math.PI/180;
-function km(a,b,c,d){const h=Math.sin(rad(c-a)/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(rad(d-b)/2)**2;return 12742*Math.asin(Math.sqrt(h))}
-function geoOf(s){const g=s.postal&&GEO[s.postal];return Array.isArray(g)?g:null}
-function distOf(s){const g=geoOf(s);return here&&g?km(here[0],here[1],g[0],g[1]):null}
-function fmtKm(d){return d<1?Math.max(50,Math.round(d*20)*50)+' m':d.toFixed(1)+' km'}
-function renderNear(){
-  const on=!!prefs.near;$('near-o').hidden=!on;$('near-c').hidden=!on;
-  let t='';
-  if(on){
-    if(nearMsg)t=nearMsg;
-    else if(!here)t='Finding where you are...';
-    else{const all=[...spots.values()],noPc=all.filter(s=>!s.postal||s.postal.length!==6).length,wait=all.filter(s=>s.postal&&s.postal.length===6&&!(s.postal in GEO)).length,miss=all.filter(s=>s.postal&&GEO[s.postal]===0).length;
-      const parts=[];if(noPc)parts.push(`${noPc} ${noPc===1?'spot has':'spots have'} no postal code, so ${noPc===1?"it's":"they're"} left out.`);
-      if(miss)parts.push(`${miss} postal ${miss===1?'code':'codes'} couldn't be found.`);
-      if(geoBusy||wait)parts.push(`Looking up ${wait} postal ${wait===1?'code':'codes'}...`);
-      t=parts.join(' ')}}
-  $('near-s').textContent=t}
-async function lookupPostals(){
-  if(geoBusy)return;
-  const need=[...new Set([...spots.values()].map(s=>s.postal).filter(p=>p&&p.length===6&&!(p in GEO)))];
-  if(!need.length){renderNear();return}
-  geoBusy=true;renderNear();let fail=0;
-  for(const p of need){
-    try{const r=await fetch('https://www.onemap.gov.sg/api/common/elastic/search?searchVal='+p+'&returnGeom=Y&getAddrDetails=N&pageNum=1');
-      if(!r.ok)throw 0;const j=await r.json(),rs=Array.isArray(j.results)?j.results:[],x=rs.find(o=>o.POSTAL===p)||rs[0];
-      const la=x&&+x.LATITUDE,lo=x&&+x.LONGITUDE;GEO[p]=la&&lo?[la,lo]:0;fail=0}
-    catch(e){if(++fail>=3)break}
-    LS.set('mrb.geo',GEO);skip.clear();renderCount();
-    await new Promise(r=>setTimeout(r,120))}
-  geoBusy=false;
-  nearMsg=fail?"Couldn't look up some postal codes. Check your internet connection, then tap Update location.":'';
-  renderCount()}
-function locate(){
-  if(!navigator.geolocation){nearMsg="This phone can't share its location with Makan Radar.";renderNear();return}
-  nearMsg='Finding where you are...';renderNear();
-  navigator.geolocation.getCurrentPosition(p=>{here=[p.coords.latitude,p.coords.longitude];nearMsg='';skip.clear();renderCount();lookupPostals()},
-    e=>{here=null;nearMsg=e&&e.code===1?'Location is blocked. Allow location for Makan Radar (or your browser) in your phone settings, then tap Update location.':"Couldn't find your location. Check that location is on, then tap Update location.";renderCount()},
-    {enableHighAccuracy:false,timeout:15000,maximumAge:300000})}
-$('f-near').addEventListener('change',e=>{prefs.near=e.target.checked;savePrefs();if(prefs.near){gc('near-on','Near me turned on');locate()}else{nearMsg='';renderCount()}});
-$('f-rad').addEventListener('change',e=>{prefs.rad=+e.target.value;savePrefs()});
-$('near-re').addEventListener('click',locate);
 
 /* ---------- Group vote: pass the phone around, spin only what everyone is OK with ---------- */
 let V=null;
@@ -734,7 +825,7 @@ const canShare=typeof navigator.share==='function';
 let lastLink=null;
 function shareList(w){const all=[...spots.values()];return w==='fav'?all.filter(s=>s.fav):w==='flt'?all.filter(matches):all}
 function openShare(){
-  if(!spots.size){toast('Your list is empty. Add a few spots first.');return}
+  if(!spots.size){toast('Your list is empty leh. Add a few spots first.');return}
   $('s-name').value=LS.get('mrb.name','');
   const n=w=>shareList(w).length;$('s-all').textContent=`All my spots (${n('all')})`;$('s-fav').textContent=`Favourites only (${n('fav')})`;$('s-flt').textContent=`Spots matching my filters (${n('flt')})`;
   $('s-res').hidden=true;$('s-copy').hidden=true;$('s-send').hidden=true;$('s-make').hidden=false;lastLink=null;openDlg($('sdlg'))}
@@ -781,7 +872,31 @@ $('r-add').addEventListener('click',()=>{const d=incoming;closeDlg($('rdlg'));cl
   if(lastImport){$('i-undo').textContent=`Undo this import (${r.ids.length} ${r.ids.length===1?'spot':'spots'})`;const ids=lastImport;toast(r.msg.split('.')[0]+'.',()=>undoImport(ids))}});
 addEventListener('hashchange',()=>{if(linkCode(location.hash))checkIncoming()});
 
+/* ---------- Help page ---------- */
+$('help-btn').addEventListener('click',()=>{show('help');gc('help-open','Help page opened')});
+$('help-back').addEventListener('click',()=>show('pick'));
+$('help-disc').addEventListener('click',openDiscDlg);
+
+/* ---------- What's new: shown once to people who update (not to brand new installs) ---------- */
+const APP_V=9;
+const NEWS={9:[
+  ['👫','Group vote','Makan with kakis? Pass the phone around, everyone ticks what they\'re OK with, and the radar only spins on what the group agrees on. No more "anything lor"!'],
+  ['🔗','Share as link','Send your spots to kakis on WhatsApp or Telegram. They tap the link to add them. Find it on the Import tab.'],
+  ['🏷️','From-name tags','Imported spots get a tag like from-jason, so you can search for their picks later.'],
+  ['❓','Help page','Not sure how something works? Tap Help at the top any time.'],
+  ['😋','More Singlish','The app talks a bit more like us now lah.']]};
+let afterNews=null;
+function openNews(then){const it=NEWS[APP_V]||[];
+  $('n-list').innerHTML=it.map(([i,t,d])=>`<li><span class="ic" aria-hidden="true">${i}</span><span><b>${esc(t)}</b><span>${esc(d)}</span></span></li>`).join('');
+  afterNews=then||null;openDlg($('ndlg'))}
+function closeNews(){closeDlg($('ndlg'));const f=afterNews;afterNews=null;if(f)f()}
+$('n-ok').addEventListener('click',closeNews);
+$('n-help').addEventListener('click',()=>{closeNews();show('help')});
+$('ndlg').addEventListener('cancel',e=>{e.preventDefault();closeNews()});
+$('help-news').addEventListener('click',()=>openNews());
+
 /* boot */
+const usedBefore=(()=>{try{return localStorage.getItem('mrb.local')!==null||localStorage.getItem('mrb.firstOpen')!==null}catch(e){return false}})();
 /* count each new install once: the first time the app is opened on this phone */
 if(location.hash!=='#preview'){try{if(!localStorage.getItem('mrb.firstOpen')){const ua=navigator.userAgent,p=/android/i.test(ua)?'Android':(/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))?'iPhone/iPad':'Other';localStorage.setItem('mrb.firstOpen',String(Date.now()));gc('first-open','New install: first open ('+p+')')}}catch(e){}}
 $('yr').textContent=Math.max(2026,new Date().getFullYear());
@@ -791,8 +906,8 @@ loadArr(LS.get('mrb.local',[]));
 renderAll();
 show(LS.get('mrb.tab','pick'));
 setSync('Saved on this phone. Use Export to back up your list or move it to another phone.');
-renderNear();if(prefs.near)locate();
-checkIncoming();
+{const seen=+LS.get('mrb.seenV',0)||0;LS.set('mrb.seenV',APP_V);
+  if(seen<APP_V&&(seen||usedBefore)&&NEWS[APP_V]){gc('whats-new','What\'s new shown (v'+APP_V+')');openNews(checkIncoming)}else checkIncoming()}
 }
 </script>
 </body>
