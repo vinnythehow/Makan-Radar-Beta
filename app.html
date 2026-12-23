@@ -180,6 +180,7 @@ dialog.full{width:min(560px,96vw);max-height:92dvh}
 .prev{margin:0;padding-left:20px}
 .prev li{margin:2px 0}
 </style>
+<script src="xmas.js"></script>
 </head>
 <body>
 <header class="top">
@@ -576,10 +577,11 @@ function choose(){
   let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;
   while(i<pool.length-1&&(r-=w[i])>0)i++;
   return{id:pool[i][0],note}}
+function pickKick(){const X=window.MRX,k=X&&X.on?X.kicks:KICKS;return k[Math.floor(Math.random()*k.length)]}
 function showPick(id,kick){
   const s=spots.get(id);if(!s)return;
   current=id;
-  $('r-kick').textContent=kick||KICKS[Math.floor(Math.random()*KICKS.length)];
+  $('r-kick').textContent=kick||pickKick();
   $('r-dish').textContent=s.dish;$('r-place').textContent=s.place;
   const bits=[s.area,s.cuisine,s.price?PR[s.price]+' '+PRT[s.price]:''].filter(Boolean);
   $('r-meta').innerHTML=bits.map(b=>`<b>${esc(b)}</b>`).join(' · ')+(s.tags.length?'<br>'+s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join(''):'')+(s.lastPicked?`<br>Last eaten ${esc(ago(s.lastPicked))}`:'');
@@ -596,6 +598,7 @@ function dirUrl(s){const dest=s.addr1||s.postal?[s.place,s.addr1,s.postal?'Singa
 let spinning=false;
 function runSpin(id,names,kick){
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.dispatchEvent(new CustomEvent('mr-spin',{detail:still||names.length<2?0:.95}));
   if(still||names.length<2){showPick(id,kick);return}
   spinning=true;$('radar').classList.add('spinning');$('r-acts').hidden=true;$('r-meta').textContent='';$('r-notes').textContent='';$('r-must').hidden=true;$('r-addr').hidden=true;$('r-kick').textContent='Scanning... wait ah';$('r-place').textContent='';
   if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
@@ -906,6 +909,7 @@ loadArr(LS.get('mrb.local',[]));
 renderAll();
 show(LS.get('mrb.tab','pick'));
 setSync('Saved on this phone. Use Export to back up your list or move it to another phone.');
+if(window.MRX&&MRX.on&&LS.get('mrb.xmasHi',0)!==MRX.year){LS.set('mrb.xmasHi',MRX.year);toast('Merry Christmas! 🎄 Festive look until 1 January.')}
 {const seen=+LS.get('mrb.seenV',0)||0;LS.set('mrb.seenV',APP_V);
   if(seen<APP_V&&(seen||usedBefore)&&NEWS[APP_V]){gc('whats-new','What\'s new shown (v'+APP_V+')');openNews(checkIncoming)}else checkIncoming()}
 }
