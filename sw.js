@@ -1,7 +1,7 @@
 // Makan Radar service worker: makes the app installable and work offline.
 // Bump VERSION whenever you change any file so phones pick up the update.
 const PREFIX = 'mrb-';
-const VERSION = 'mrb-v3';
+const VERSION = 'mrb-v4';
 const CORE = [
   './',
   './index.html',
@@ -13,7 +13,8 @@ const CORE = [
   './icons/icon-512.png',
   './icons/maskable-512.png',
   './icons/apple-touch-icon.png',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  './icons/vinnythehow-build.png'
 ];
 
 self.addEventListener('install', e => {

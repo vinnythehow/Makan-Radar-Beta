@@ -127,6 +127,8 @@ code{background:var(--soft);border-radius:6px;padding:1px 6px;font-size:14px}
 .qr p{margin:6px 0 0;font-weight:600;font-size:14px}
 @media (hover:hover) and (pointer:fine) and (min-width:900px){.qr{display:block}}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:26px 20px calc(96px + env(safe-area-inset-bottom))}
+.maker{margin:0 0 14px}
+.maker img{display:block;margin:auto;width:88px;height:88px}
 .kopi-t{margin:0 0 10px;font-size:14px}
 .kopi{display:inline-flex;align-items:center;gap:6px;background:var(--yel);color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;border-radius:999px;padding:9px 18px;min-height:44px;box-shadow:0 3px 0 #b88a12}
 .kopi:active{transform:translateY(2px);box-shadow:0 1px 0 #b88a12}
@@ -387,6 +389,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </div>
 
 <footer>
+  <p class="maker"><img src="icons/vinnythehow-build.png" width="88" height="88" alt="VinnytheHow badge: Design, Build, Repeat" loading="lazy"></p>
   <p class="kopi-t">Like Makan Radar? It's free, but a kopi keeps me going.</p>
   <a class="kopi" data-gc="kopi-click" data-gc-title="Kopi link: guide page" href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">☕ Belanja me a kopi</a>
   <p style="margin:14px 0 0">&copy; <span id="yr">2026</span> VinnytheHow · Makan Radar · <a href="#disclaimer" data-disc>Disclaimer</a></p>
